@@ -28,6 +28,7 @@ BOOTX64.EFI: main.so
 	objcopy -j .text -j .sdata -j .data -j .dynamic \
 		-j .dynsym  -j .rel -j .rela -j .reloc \
 		--target=efi-app-$(ARCH) $< $@
+	mv $@ ./usb_drive/EFI/BOOT
 
 clean:
-	rm -f *.o *.so *.EFI
+	rm -f *.o *.so ./usb_drive/EFI/BOOT/*.EFI
