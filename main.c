@@ -25,19 +25,15 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable) {
     Print(L"Framebuffer Base: 0x%lx\n", gop->Mode->FrameBufferBase);
 
     // We treat the screen as a giant 1D array of integers.
-    // UEFI usually uses "BGRr" format (Blue, Green, Red, Reserved).
-    // 0x00FF0000 = Blue
-    // 0x0000FF00 = Green
-    // 0x000000FF = Red
     
-    // Color 1: Fill the whole screen with Blue
+    // Color 1: Fill the whole screen with Red
     for (UINT32 y = 0; y < height; y++) {
         for (UINT32 x = 0; x < width; x++) {
             // Calculate the index for this pixel
             UINT32 index = (y * pixels_per_scanline) + x;
             
             // Write the color directly to memory
-            video_buffer[index] = 0x00FF0000; // Blue
+            video_buffer[index] = 0x000000FF; // Red
         }
     }
 
